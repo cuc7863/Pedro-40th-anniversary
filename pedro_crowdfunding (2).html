@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalo de 40 Años - Pedro Padilla</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%);
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23352015" width="1200" height="400"/><path d="M600 100 Q650 150 600 200 Q550 150 600 100" fill="%234a2c1a" opacity="0.3"/><circle cx="300" cy="150" r="40" fill="%236b4423" opacity="0.2"/><circle cx="900" cy="180" r="35" fill="%236b4423" opacity="0.2"/></svg>');
+            background-size: cover;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 3px solid #c8a882;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #d4a574;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #e8d5c0;
+            margin-bottom: 20px;
+        }
+
+        .milestone {
+            font-size: 1.2em;
+            color: #c8a882;
+            font-weight: bold;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #3d2415 0%, #5a3825 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid #8b6f47;
+        }
+
+        .coffee-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .gift-description {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #c8a882;
+        }
+
+        .gift-description h2 {
+            color: #d4a574;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .rocket-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background: rgba(200,168,130,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #8b6f47;
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .progress-section {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 2px solid #8b6f47;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .amount {
+            font-size: 2.5em;
+            color: #d4a574;
+            font-weight: bold;
+        }
+
+        .target {
+            font-size: 1.3em;
+            color: #c8a882;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #8b6f47;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b6f47 0%, #c8a882 50%, #d4a574 100%);
+            transition: width 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(212,165,116,0.5);
+        }
+
+        .contribution-tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tier {
+            background: linear-gradient(135deg, #3d2415 0%, #4a2c1a 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #8b6f47;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tier:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(200,168,130,0.4);
+            border-color: #d4a574;
+        }
+
+        .tier-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .tier h3 {
+            color: #d4a574;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .tier-amount {
+            font-size: 1.5em;
+            color: #c8a882;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .tier-description {
+            color: #e8d5c0;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #8b6f47 0%, #c8a882 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #c8a882 0%, #d4a574 100%);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(212,165,116,0.5);
+        }
+
+        .about-pedro {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border-left: 5px solid #c8a882;
+        }
+
+        .about-pedro h2 {
+            color: #d4a574;
+            margin-bottom: 15px;
+        }
+
+        .maritime-accent {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #a8c5d6;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #c8a882;
+            margin-top: 60px;
+            border-top: 2px solid #8b6f47;
+        }
+
+        .contributors-count {
+            font-size: 1.2em;
+            color: #c8a882;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .amount {
+                font-size: 2em;
+            }
+        }
+
+        .coffee-bean {
+            display: inline-block;
+            color: #8b6f47;
+            margin: 0 5px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .steam {
+            display: inline-block;
+            opacity: 0.5;
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        @keyframes steam {
+            0% { opacity: 0.3; transform: translateY(0); }
+            50% { opacity: 0.7; transform: translateY(-5px); }
+            100% { opacity: 0.3; transform: translateY(0); }
+        }
+
+        .rocket-image-container {
+            margin: 20px 0;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #3d2415 0%, #4a2c1a 100%);
+            margin: 5% auto;
+            padding: 0;
+            border: 3px solid #c8a882;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #8b6f47 0%, #c8a882 100%);
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            color: white;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            line-height: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #2c1810;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #d4a574;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #8b6f47;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: #f5f5f5;
+            font-size: 1em;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d4a574;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .payment-info {
+            background: rgba(200,168,130,0.2);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px solid #8b6f47;
+            display: none;
+        }
+
+        .payment-info.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .payment-info h3 {
+            color: #d4a574;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .payment-detail {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 8px 0;
+            font-family: monospace;
+            color: #e8d5c0;
+        }
+
+        .payment-detail strong {
+            color: #c8a882;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #8b6f47 0%, #c8a882 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #c8a882 0%, #d4a574 100%);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(212,165,116,0.5);
+        }
+
+        .btn-submit:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4CAF50;
+            color: #a8e6a3;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="coffee-icon">☕</div>
+            <h1>Regalo de 40 Años</h1>
+            <div class="subtitle">Para Pedro Padilla</div>
+            <div class="milestone">🎉 Celebrando 4 Décadas de Éxito 🎉</div>
+        </header>
+
+        <div class="hero-section">
+            <div class="steam">~~~</div> <span style="font-size: 3em;">🚀</span> <div class="steam">~~~</div>
+            
+            <div class="rocket-image-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='desk' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23654321;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%234a3219;stop-opacity:1' /%3E%3C/linearGradient%3E%3ClinearGradient id='machine' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' style='stop-color:%23c0c0c0;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e8e8e8;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23a8a8a8;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='%232c1810' width='800' height='600'/%3E%3Crect x='50' y='400' width='700' height='180' fill='url(%23desk)'/%3E%3Crect x='280' y='180' width='240' height='280' rx='8' fill='url(%23machine)' stroke='%23888' stroke-width='2'/%3E%3Crect x='300' y='200' width='200' height='60' rx='4' fill='%23333'/%3E%3Ccircle cx='330' cy='230' r='15' fill='%23c8a882'/%3E%3Ccircle cx='370' cy='230' r='15' fill='%23666'/%3E%3Ccircle cx='410' cy='230' r='15' fill='%23444'/%3E%3Ccircle cx='450' cy='230' r='15' fill='%2388f'/%3E%3Cpath d='M 350 280 Q 400 270 450 280 L 455 380 Q 400 390 345 380 Z' fill='%23d0d0d0' stroke='%23999' stroke-width='2'/%3E%3Cellipse cx='400' cy='285' rx='45' ry='15' fill='%23666'/%3E%3Crect x='380' y='380' width='40' height='20' fill='%23888'/%3E%3Crect x='320' y='400' width='160' height='12' rx='6' fill='%23555'/%3E%3Crect x='340' y='430' width='30' height='35' fill='%23fff' opacity='0.9'/%3E%3Cellipse cx='355' cy='450' rx='12' ry='15' fill='%23c8a882' opacity='0.3'/%3E%3Cpath d='M 355 465 Q 355 475 350 480 Q 355 475 360 480 Q 355 475 355 465' fill='%236b4423' opacity='0.5'/%3E%3Crect x='150' y='420' width='80' height='40' rx='4' fill='%23555'/%3E%3Crect x='155' y='425' width='70' height='30' rx='2' fill='%23333'/%3E%3Ctext x='190' y='445' font-family='Arial' font-size='12' fill='%23888' text-anchor='middle'%3EGOAL%3C/text%3E%3Ccircle cx='600' cy='200' r='8' fill='%23c8a882' opacity='0.3'/%3E%3Cellipse cx='620' cy='210' rx='6' ry='10' fill='%236b4423' opacity='0.2'/%3E%3Crect x='650' y='430' width='15' height='30' rx='2' fill='%238b7355'/%3E%3Cpath d='M 400 270 L 395 275 L 405 275 Z' fill='%23c8a882'/%3E%3C/svg%3E" alt="Rocket Apartamento" style="width: 100%; max-width: 600px; height: auto; border-radius: 10px; margin: 20px auto; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            </div>
+            
+            <div class="gift-description">
+                <h2>El Regalo Perfecto</h2>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    Para celebrar los 40 años de Pedro, estamos recaudando fondos para regalarle 
+                    la <strong>Máquina de Espresso Rocket Apartamento</strong> - una obra maestra italiana 
+                    que combina ingeniería de precisión con el arte del café perfecto.
+                </p>
+                
+                <div class="rocket-features">
+                    <div class="feature">
+                        <div class="feature-icon">⚙️</div>
+                        <strong>Grupo E61</strong><br>
+                        Sistema de extracción de calidad profesional
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🌡️</div>
+                        <strong>Control PID</strong><br>
+                        Temperatura perfecta en cada shot
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎨</div>
+                        <strong>Diseño Italiano</strong><br>
+                        Elegancia en acero inoxidable
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💪</div>
+                        <strong>Doble Caldera</strong><br>
+                        Espresso y vapor simultáneos
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <div>
+                    <div class="amount">$<span id="currentAmount">0</span></div>
+                    <div class="target">de $4,000 meta</div>
+                    <div class="contributors-count">
+                        <span id="contributorCount">0</span> contribuidores
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 3em;">
+                        <span id="percentComplete">0</span>%
+                    </div>
+                    <div style="color: #c8a882;">Completado</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%">
+                    <span id="progressText"></span>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color: #d4a574; font-size: 2.5em; margin-bottom: 30px;">
+            <span class="coffee-bean">☕</span>
+            Opciones de Contribución
+            <span class="coffee-bean">☕</span>
+        </h2>
+
+        <div class="contribution-tiers">
+            <div class="tier">
+                <div class="tier-icon">❤️</div>
+                <h3>Amigos y Familia</h3>
+                <div class="tier-amount">A Discreción</div>
+                <div class="tier-description">
+                    Cada grano cuenta en la taza perfecta. Contribuye con el monto que desees 
+                    para celebrar a Pedro en su día especial.
+                </div>
+                <button class="btn" onclick="contribute('amigos')">Contribuir</button>
+            </div>
+
+            <div class="tier">
+                <div class="tier-icon">🤝</div>
+                <h3>Socios</h3>
+                <div class="tier-amount">$300 - $600</div>
+                <div class="tier-description">
+                    Como socios del sector marítimo y logística, tu aporte ayudará a completar 
+                    esta máquina que es un verdadero "buque insignia" del café.
+                </div>
+                <button class="btn" onclick="contribute('socios')">Contribuir</button>
+            </div>
+
+            <div class="tier">
+                <div class="tier-icon">🏢</div>
+                <h3>Empresas</h3>
+                <div class="tier-amount">$500 - $1,000</div>
+                <div class="tier-description">
+                    Contribución corporativa para honrar a un líder que navega con éxito 
+                    en el mundo de la logística marítima.
+                </div>
+                <button class="btn" onclick="contribute('empresas')">Contribuir</button>
+            </div>
+        </div>
+
+        <!-- Modal de Contribución -->
+        <div id="contributionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="close">&times;</span>
+                    <h2>✨ Realizar Contribución</h2>
+                </div>
+                <div class="modal-body">
+                    <form id="contributionForm">
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" id="firstName" required placeholder="Tu nombre">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Apellido *</label>
+                            <input type="text" id="lastName" required placeholder="Tu apellido">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Monto de Contribución (USD) *</label>
+                            <input type="number" id="amount" required placeholder="0.00" step="0.01" min="1">
+                            <small style="color: #c8a882; display: block; margin-top: 5px;" id="tierSuggestion"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Método de Pago *</label>
+                            <select id="paymentMethod" required>
+                                <option value="">Selecciona un método...</option>
+                                <option value="yappy">Yappy</option>
+                                <option value="ach">ACH / Transferencia Bancaria</option>
+                                <option value="efectivo">Efectivo</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="crypto">Criptomonedas (Binance Pay - USDT)</option>
+                            </select>
+                        </div>
+
+                        <!-- Payment Information Sections -->
+                        <div id="yappyInfo" class="payment-info">
+                            <h3>📱 Información Yappy</h3>
+                            <p>Envía tu contribución a:</p>
+                            <div class="payment-detail">
+                                <strong>Número Yappy:</strong> 6764-8878
+                            </div>
+                            <p style="margin-top: 10px; color: #e8d5c0;">
+                                Por favor incluye tu nombre en la descripción del pago.
+                            </p>
+                        </div>
+
+                        <div id="achInfo" class="payment-info">
+                            <h3>🏦 Información ACH</h3>
+                            <p>Realiza tu transferencia a:</p>
+                            <div class="payment-detail">
+                                <strong>Banco:</strong> Banesco
+                            </div>
+                            <div class="payment-detail">
+                                <strong>Nombre:</strong> Daniel Nieto
+                            </div>
+                            <div class="payment-detail">
+                                <strong>Cuenta:</strong> 2210-2262-4551
+                            </div>
+                            <p style="margin-top: 10px; color: #e8d5c0;">
+                                Envía comprobante con tu nombre para confirmar.
+                            </p>
+                        </div>
+
+                        <div id="efectivoInfo" class="payment-info">
+                            <h3>💵 Pago en Efectivo</h3>
+                            <p>Entrega tu contribución en:</p>
+                            <div class="payment-detail">
+                                <strong>Ubicación:</strong> Office 77
+                            </div>
+                            <div class="payment-detail">
+                                <strong>Oficina:</strong> 702
+                            </div>
+                            <div class="payment-detail">
+                                <strong>Dirección:</strong> Calle 77, San Francisco
+                            </div>
+                            <p style="margin-top: 10px; color: #e8d5c0;">
+                                Horario de oficina: Lunes a Viernes 9:00 AM - 5:00 PM
+                            </p>
+                        </div>
+
+                        <div id="paypalInfo" class="payment-info">
+                            <h3>💳 Información PayPal</h3>
+                            <p>Envía tu contribución a:</p>
+                            <div class="payment-detail">
+                                <strong>Correo PayPal:</strong> Da05ni07el00@gmail.com
+                            </div>
+                            <p style="margin-top: 10px; color: #e8d5c0;">
+                                Incluye tu nombre completo en la nota del pago.
+                            </p>
+                        </div>
+
+                        <div id="cryptoInfo" class="payment-info">
+                            <h3>₿ Criptomonedas - Binance Pay</h3>
+                            <p>Envía USDT (Tether) a:</p>
+                            <div class="payment-detail">
+                                <strong>Binance Pay ID:</strong> Cuc786300@gmail.com
+                            </div>
+                            <div class="payment-detail">
+                                <strong>Moneda:</strong> USDT (Tether)
+                            </div>
+                            <div class="payment-detail">
+                                <strong>Red sugerida:</strong> TRC20 o BSC
+                            </div>
+                            <p style="margin-top: 10px; color: #e8d5c0;">
+                                Solo USDT. Incluye tu nombre en la nota de la transacción.
+                            </p>
+                        </div>
+
+                        <div class="success-message" id="successMessage">
+                            <h3>🎉 ¡Contribución Registrada!</h3>
+                            <p>Gracias por tu generosidad. Hemos registrado tu intención de contribuir.</p>
+                            <p style="margin-top: 10px;">Por favor completa el pago usando los datos mostrados arriba.</p>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            Registrar Contribución
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <footer>
+            <p style="font-size: 1.2em; margin-bottom: 10px;">
+                <strong>Hagamos realidad este regalo extraordinario</strong>
+            </p>
+            <p>
+                Cada contribución nos acerca a la meta de regalarle a Pedro 
+                la experiencia del espresso perfecto en su 40 cumpleaños
+            </p>
+            <p style="margin-top: 20px; color: #8b6f47;">
+                ☕ Porque los mejores momentos se celebran con café ☕
+            </p>
+            <p style="margin-top: 30px; font-size: 0.8em; opacity: 0.5;">
+                <a href="pedro_admin.html" style="color: #8b6f47; text-decoration: none;">Admin</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Storage de contribuciones
+        const STORAGE_KEY = 'pedroGiftContributions';
+        let currentAmount = 0;
+        const targetAmount = 4000;
+        let contributors = 0;
+        let currentTier = '';
+
+        // Cargar contribuciones desde localStorage
+        function loadContributions() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                const contributions = JSON.parse(stored);
+                currentAmount = contributions.reduce((sum, c) => sum + parseFloat(c.amount), 0);
+                contributors = contributions.length;
+            }
+            updateProgress();
+        }
+
+        // Guardar contribución
+        function saveContribution(contribution) {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            const contributions = stored ? JSON.parse(stored) : [];
+            contributions.push(contribution);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(contributions));
+        }
+
+        function updateProgress() {
+            const percentage = Math.min((currentAmount / targetAmount) * 100, 100);
+            
+            document.getElementById('currentAmount').textContent = currentAmount.toLocaleString();
+            document.getElementById('percentComplete').textContent = Math.round(percentage);
+            document.getElementById('contributorCount').textContent = contributors;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            
+            if (percentage > 10) {
+                document.getElementById('progressText').textContent = Math.round(percentage) + '%';
+            }
+        }
+
+        // Modal functionality
+        const modal = document.getElementById('contributionModal');
+        const span = document.getElementsByClassName('close')[0];
+        const form = document.getElementById('contributionForm');
+        const paymentMethod = document.getElementById('paymentMethod');
+        const amountInput = document.getElementById('amount');
+        const tierSuggestion = document.getElementById('tierSuggestion');
+
+        function contribute(tier) {
+            currentTier = tier;
+            modal.style.display = 'block';
+            
+            // Resetear formulario
+            form.reset();
+            document.getElementById('successMessage').classList.remove('active');
+            hideAllPaymentInfo();
+            
+            // Sugerencias de monto según tier
+            switch(tier) {
+                case 'amigos':
+                    tierSuggestion.textContent = 'Sugerido: Cualquier monto que desees';
+                    break;
+                case 'socios':
+                    tierSuggestion.textContent = 'Rango sugerido: $300 - $600';
+                    amountInput.value = 300;
+                    break;
+                case 'empresas':
+                    tierSuggestion.textContent = 'Rango sugerido: $500 - $1,000';
+                    amountInput.value = 500;
+                    break;
+            }
+        }
+
+        // Cerrar modal
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Mostrar información de pago según método seleccionado
+        paymentMethod.addEventListener('change', function() {
+            hideAllPaymentInfo();
+            
+            const method = this.value;
+            if (method) {
+                document.getElementById(method + 'Info').classList.add('active');
+            }
+        });
+
+        function hideAllPaymentInfo() {
+            document.querySelectorAll('.payment-info').forEach(info => {
+                info.classList.remove('active');
+            });
+        }
+
+        // Validar monto según tier
+        amountInput.addEventListener('input', function() {
+            const amount = parseFloat(this.value);
+            
+            if (currentTier === 'socios' && amount > 0) {
+                if (amount < 300 || amount > 600) {
+                    tierSuggestion.textContent = '⚠️ Rango sugerido: $300 - $600';
+                    tierSuggestion.style.color = '#ff9800';
+                } else {
+                    tierSuggestion.textContent = '✓ Monto dentro del rango sugerido';
+                    tierSuggestion.style.color = '#4CAF50';
+                }
+            } else if (currentTier === 'empresas' && amount > 0) {
+                if (amount < 500 || amount > 1000) {
+                    tierSuggestion.textContent = '⚠️ Rango sugerido: $500 - $1,000';
+                    tierSuggestion.style.color = '#ff9800';
+                } else {
+                    tierSuggestion.textContent = '✓ Monto dentro del rango sugerido';
+                    tierSuggestion.style.color = '#4CAF50';
+                }
+            }
+        });
+
+        // Manejar envío del formulario
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const method = document.getElementById('paymentMethod').value;
+            
+            if (!firstName || !lastName || !amount || !method) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            // Crear objeto de contribución
+            const contribution = {
+                id: Date.now(),
+                firstName: firstName,
+                lastName: lastName,
+                fullName: `${firstName} ${lastName}`,
+                amount: amount,
+                paymentMethod: method,
+                tier: currentTier,
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleString('es-PA', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // Guardar contribución
+            saveContribution(contribution);
+            
+            // Actualizar totales
+            currentAmount += amount;
+            contributors++;
+            updateProgress();
+            
+            // Simular envío de email (en producción esto se haría en el backend)
+            console.log('Contribución registrada:', contribution);
+            console.log('Email notification would be sent to: admin@example.com');
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('successMessage').classList.add('active');
+            
+            // Deshabilitar botón de envío
+            const submitBtn = form.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '✓ Contribución Registrada';
+            
+            // Cerrar modal después de 3 segundos
+            setTimeout(function() {
+                modal.style.display = 'none';
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Registrar Contribución';
+            }, 4000);
+        });
+
+        // Cargar al inicio
+        window.addEventListener('load', function() {
+            loadContributions();
+        });
+
+        // Admin access (hidden)
+        // Acceder con: window.location.hash = 'admin'
+        window.addEventListener('hashchange', function() {
+            if (window.location.hash === '#admin') {
+                window.location.href = 'pedro_admin.html';
+            }
+        });
+    </script>
+</body>
+</html>
